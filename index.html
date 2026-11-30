@@ -385,7 +385,7 @@ root.innerHTML=
    '<h1 class="anim d2">Susipažinkite su būsimais sveikatos priežiūros specialistais</h1>'+
    '<p class="lead anim d3">Kontaktų mugė – viena diena, kai Medicinos fakulteto studentai ir rezidentai ateina susipažinti su darbdaviais. Išsirinkite vietą žemėlapyje ir užsiregistruokite.</p>'+
    '<div class="ctas anim d4" id="herocta"></div>'+
-   '<div class="stats anim d4"><div class="stat"><div class="v">~300</div><div class="k">laukiamų studentų ir rezidentų</div></div><div class="stat"><div class="v" id="s-tot"></div><div class="k">vietų dviejuose aukštuose</div></div><div class="stat"><div class="v">4</div><div class="k">kainų lygiai pagal matomumą</div></div></div>'+
+   '<div class="stats anim d4"><div class="stat"><div class="v">~300</div><div class="k">laukiamų studentų ir rezidentų</div></div><div class="stat"><div class="v" id="s-tot"></div><div class="k" id="s-tot-k">vietos dviejuose aukštuose</div></div><div class="stat"><div class="v">4</div><div class="k">kainų lygiai pagal matomumą</div></div></div>'+
    '<div class="orgs"><img src="'+IMG.mf+'" alt="Vilniaus universiteto Medicinos fakultetas" width="107" height="46"><img src="'+IMG.sa+'" alt="Vilniaus universiteto Studentų atstovybė Medicinos fakultete" width="91" height="46"></div>'+
  '</div><aside class="ticket anim d3" aria-label="Mugės santrauka"><div class="count" id="t-days"></div><div class="pnote" style="margin-top:6px">iki mugės</div>'+
    '<div class="progress" aria-hidden="true"><i id="t-bar"></i></div><div class="pnote" id="t-sold"></div>'+
@@ -432,7 +432,7 @@ function renderCTAs(){
   document.getElementById('stepcta').innerHTML='<button class="btn" data-go="vietos">Rinktis vietą <span class="arr">→</span></button>'+regBtn('ghost');
   document.getElementById('finalcta').innerHTML='<button class="btn ghost" data-go="vietos">Žiūrėti laisvas vietas</button>'+regBtn('accent');}
 function renderStats(){var t=tally(),all=t.tot;
-  document.getElementById('s-tot').textContent=all;
+  document.getElementById('s-tot').textContent=all;var stk=document.getElementById('s-tot-k');if(stk)stk.textContent=plural(all,'vieta','vietos','vietų')+' dviejuose aukštuose';
   var d=daysLeft();document.getElementById('t-days').innerHTML=d+'<small>'+plural(d,'diena','dienos','dienų')+'</small>';
   document.getElementById('t-sold').textContent='Laisvų vietų liko '+t.fr+' iš '+all;
   requestAnimationFrame(function(){document.getElementById('t-bar').style.width=(all?Math.round((all-t.fr)/all*100):0)+'%';});
