@@ -30,7 +30,7 @@ Raktu nesidalinkite, neįrašykite jo į failus ir nesiųskite el. paštu. Jei j
 - `index.html` – svetainė.
 - `data/state.json` – vietų užimtumas ir puslapio nustatymai.
 - `og.jpg` – paveikslėlis, rodomas pasidalijus nuoroda.
-- `fonts/` – šriftas DM Sans (SIL Open Font License, žr. `fonts/OFL.txt`).
+- `fonts/` – šriftas Gabarito (SIL Open Font License, žr. `fonts/OFL.txt`).
 - `CNAME` – svetainės domenas.
 
 ## Svarbu
