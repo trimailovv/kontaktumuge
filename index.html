@@ -435,7 +435,7 @@ var PATTERNS=document.querySelector('svg[aria-hidden="true"]').outerHTML;
 var STATE=JSON.parse(document.getElementById('state').textContent||'{}');
 STATE.spots=STATE.spots||{}; STATE.config=STATE.config||{};
 var FAIR=new Date(2027,2,4);
-var PRICE={1:1000};function pr(n){return PRICE[n]||TIERS[T[n]].price;}function tprice(t){var m=TIERS[t].price;Object.keys(PRICE).forEach(function(n){if(T[n]===t&&PRICE[n]>m)m=PRICE[n];});return m>TIERS[t].price?'nuo '+TIERS[t].price:TIERS[t].price;}function tpriceHtml(t){var v=String(tprice(t));return v.indexOf('nuo ')===0?'<small style="margin:0 6px 0 0">nuo</small>'+v.slice(4):v;}
+var PRICE={1:1000};function pr(n){return PRICE[n]||TIERS[T[n]].price;}
 var TIERS={A:{name:'Rėmėjo vieta',short:'Rėmėjas',price:650},B:{name:'Partnerio vieta',short:'Partneris',price:450},C:{name:'Dalyvio vieta',short:'Dalyvis',price:200},D:{name:'Antro aukšto bilietas',short:'2 aukštas',card:'Antro aukšto bilietas',price:150}};
 function floorFor(t){return t==='D'?2:1;}
 function role(t){return t==='D'?'Antro aukšto bilietas':TIERS[t].short;}
@@ -556,14 +556,14 @@ function renderToolbar(){var h=floor===1?'<button class="chip" data-t="all" aria
   (floor===1?['A','B','C']:[]).forEach(function(t){h+='<button class="chip '+t+'" data-t="'+t+'" aria-pressed="'+(tierF===t)+'">'+TIERS[t].short+'</button>';});
   h+='<label class="toggle"><input type="checkbox" id="fo"'+(freeOnly?' checked':'')+'> Tik laisvos</label>';h+='<button class="chip zoombtn" data-zoom aria-pressed="'+zoom+'">'+(zoom?'Sumažinti žemėlapį':'Padidinti žemėlapį')+'</button>';document.getElementById('tb').innerHTML=h;}
 function renderTiers(){var h='';['D','C','B','A'].forEach(function(t){var c=tally(function(n){return T[n]===t;});
-  h+='<button class="tier '+t+'" data-t="'+t+'" aria-pressed="'+(tierF===t)+'"><span class="tn">'+(TIERS[t].card||TIERS[t].short)+'</span><span class="tp">'+tprice(t)+' €</span><span class="tf">laisvos '+c.fr+' iš '+c.tot+'</span></button>';});
+  h+='<button class="tier '+t+'" data-t="'+t+'" aria-pressed="'+(tierF===t)+'"><span class="tn">'+(TIERS[t].card||TIERS[t].short)+'</span><span class="tp">'+TIERS[t].price+' €</span><span class="tf">laisvos '+c.fr+' iš '+c.tot+'</span></button>';});
   document.getElementById('tiers').innerHTML=h;}
 function renderPrices(){var P={D:{w:'Visos antro aukšto vietos už mažesnę kainą. Čia lankytojų pritrauks mūsų rėmėjų prizai.',inc:['Dalyvavimas renginyje 1 dieną','Vieta su stalu 150×60 cm','Galimybė pasistatyti savo stendus','Kava, maitinimas ir užkandžiai jūsų komandai tam skirtoje vietoje']},
   C:{w:'Vieta pirmame aukšte – pagrindas jūsų pristatymui.',inc:['Dalyvavimas renginyje 1 dieną','Vieta su stalu 150×60 cm','Galimybė pasistatyti savo stendus','Kava, maitinimas ir užkandžiai jūsų komandai tam skirtoje vietoje']},
   B:{w:'Vieta pagrindiniame lankytojų kelyje.',inc:['+Viskas iš Dalyvio, ir:','Išankstinė dalyvių reklama „Facebook“ renginio puslapyje','Bendras įmonių įrašas VU SA MF „Facebook“ paskyroje']},
   A:{w:'Matomiausios vietos: prie rūbinės, amfiteatro, įėjimo ir užlipimo į 2 aukštą.',inc:['+Viskas iš Partnerio, ir:','Įmonės reklama LED ekranuose renginio metu','Bendras įmonių įrašas VU SA MF „Instagram“ paskyroje','15 sekundžių reklaminis vaizdo įrašas prie jūsų stendo apie jūsų siūlomas galimybes, skelbiamas VU SA MF „Instagram“ paskyroje „story“ formatu','Logotipas renginio vizuale fakulteto ekranuose']}};
   var h='';['D','C','B','A'].forEach(function(t){var c=tally(function(n){return T[n]===t;});
-   h+='<div class="card price '+t+' reveal"><div class="pn">'+(TIERS[t].card||TIERS[t].short)+'<span>laisvos '+c.fr+' iš '+c.tot+'</span></div><div class="pv">'+tpriceHtml(t)+' €<small>+ PVM</small></div><div class="pw">'+P[t].w+'</div><ul>'+
+   h+='<div class="card price '+t+' reveal"><div class="pn">'+(TIERS[t].card||TIERS[t].short)+'<span>laisvos '+c.fr+' iš '+c.tot+'</span></div><div class="pv">'+TIERS[t].price+' €<small>+ PVM</small></div><div class="pw">'+P[t].w+'</div><ul>'+
    P[t].inc.map(function(x){return x.charAt(0)==='+'?'<li class="plus">'+x.slice(1)+'</li>':'<li>'+x+'</li>';}).join('')+'</ul><button class="btn ghost" data-pick="'+t+'">Rodyti '+(t==='A'?'Rėmėjo':t==='B'?'Partnerio':t==='C'?'Dalyvio':'2 aukšto')+' vietas <span class="arr">→</span></button></div>';});
   document.getElementById('prices').innerHTML=h;}
 function contactText(){var c=STATE.config;return c.email?'Parašykite mums el. paštu <b>'+esc(c.email)+'</b> – atsakysime per kelias darbo dienas. Jei klausiate apie konkrečią vietą, nurodykite jos numerį.':'Kreipkitės į VU SA MF partnerystės komandą ir nurodykite norimos vietos numerį. Kontaktus paskelbsime šiame puslapyje.';}
