@@ -1,5 +1,9 @@
 {
   "spots": {
+    "2": {
+      "s": "res",
+      "c": "Gintarinė vaistinė"
+    },
     "47": {
       "s": "res",
       "c": "VšĮ Naujosios Akmenės ligoninė-sveikatos centras"
@@ -9,5 +13,5 @@
     "email": "marketingas@mf.vusa.lt",
     "form": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=XVfIeiHvL0yhJSx6Ldsk1gLvD7iyBzNLkBiJ418HEvtUM1dMQjlRM0REN1pSRUtaOUpQTjhDWjdDUiQlQCN0PWcu"
   },
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
 }
