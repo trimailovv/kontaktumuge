@@ -8,6 +8,10 @@
       "s": "res",
       "c": "Dainų pirminės sveikatos priežiūros centras"
     },
+    "7": {
+      "s": "res",
+      "c": "Respublikinė Klaipėdos ligoninė"
+    },
     "11": {
       "s": "res",
       "c": "Respublikinė Šiaulių ligoninė"
@@ -33,5 +37,5 @@
     "email": "marketingas@mf.vusa.lt",
     "form": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=XVfIeiHvL0yhJSx6Ldsk1gLvD7iyBzNLkBiJ418HEvtUM1dMQjlRM0REN1pSRUtaOUpQTjhDWjdDUiQlQCN0PWcu"
   },
-  "updated": "2026-12-28"
+  "updated": "2026-12-30"
 }
